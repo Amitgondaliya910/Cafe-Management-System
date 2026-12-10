@@ -1,0 +1,6 @@
+@"
+uploads/profiles/*
+!uploads/profiles/.gitkeep
+db_schema.php
+*.zip
+"@ | Set-Content ".\.gitignore"

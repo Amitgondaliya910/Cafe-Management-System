@@ -1,0 +1,207 @@
+/* =============================================
+   SHARED STAFF PANEL LAYOUT (Anti-Jitter & Uniform Alignment)
+============================================= */
+:root {
+  --bg-canvas: #F4EFEA;
+  --bg-card: #FAF6F0;
+  --bg-card-alt: #EFE7DD;
+  --bg-card-inner: #F7F2EC;
+  --bg-sidebar: #ECE3D9;
+  --accent-brown: #2C221E;
+  --accent-olive: #3D4D3A;
+  --accent-green-bg: #E3EDE0;
+  --accent-green-text: #2E6B34;
+  --accent-muted: #8C827A;
+  --accent-light: #BDB3AA;
+  --accent-gold: #C5A059;
+  --shadow-soft: 0 10px 30px rgba(70, 50, 35, 0.04), 0 2px 8px rgba(70, 50, 35, 0.03);
+  --border-subtle: rgba(185, 170, 155, 0.25);
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--accent-brown);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  min-height: 100vh;
+  margin: 0;
+  padding: 1rem 1.5rem 2.5rem 1.5rem;
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.dashboard-wrapper {
+  max-width: 1440px;
+  margin: 0 auto;
+  background-color: var(--bg-canvas);
+}
+
+/* Fixed-Dimension Header Bar (Zero Shift Across Pages) */
+.header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0 1.25rem 0;
+}
+
+#headercard {
+  transform: none !important;
+  box-shadow: var(--shadow-soft) !important;
+  cursor: default !important;
+  background-color: var(--bg-card) !important;
+  border: 1px solid var(--border-subtle);
+  width: 100%;
+  min-height: 76px;
+  padding: 14px 24px;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: #EFE7DD;
+  padding: 0.4rem 1.2rem;
+  border-radius: 50px;
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 2px 6px rgba(70, 50, 35, 0.04);
+}
+
+.brand-logo {
+  font-family: var(--font-serif);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  font-size: 1.05rem;
+  text-transform: uppercase;
+  color: var(--accent-brown);
+}
+
+.page-title {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-left: 1.5rem;
+  color: var(--accent-brown);
+}
+
+/* Dashboard Flex Layout + Fixed Height/Sticky Sidebar */
+.dashboard-layout {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+}
+
+.sidebar {
+  width: 90px;
+  flex-shrink: 0;
+  align-self: flex-start;
+  position: sticky;
+  top: 1rem;
+  min-height: 360px;
+  height: auto;
+  background-color: var(--bg-card);
+  border-radius: 30px;
+  padding: 1.5rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--border-subtle);
+}
+
+.nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.nav-item-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: var(--accent-muted);
+  font-size: 0.72rem;
+  font-weight: 500;
+  width: 68px;
+  height: 64px;
+  border-radius: 20px;
+  transition: all 0.25s ease;
+}
+
+.nav-item-link i {
+  font-size: 1.25rem;
+  margin-bottom: 3px;
+}
+
+.nav-item-link.active {
+  background-color: var(--bg-card-alt);
+  color: var(--accent-brown);
+  box-shadow: 0 4px 12px rgba(100, 80, 60, 0.08);
+}
+
+.nav-item-link:hover:not(.active) {
+  color: var(--accent-brown);
+  background-color: rgba(239, 231, 221, 0.5);
+}
+
+.main-workspace {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.organic-card {
+  background-color: var(--bg-card);
+  border-radius: 26px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Uniform Order Cards Alignment */
+.order-card-top {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.order-card-items-box {
+  flex: 1;
+  min-height: 92px;
+  max-height: 155px;
+  overflow-y: auto;
+  background: #FAF6F0 !important;
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 0.75rem 0.9rem;
+}
+
+.order-card-bottom {
+  margin-top: auto;
+}
